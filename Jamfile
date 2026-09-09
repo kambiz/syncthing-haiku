@@ -1,0 +1,20 @@
+# Jamfile for Syncthing Haiku Tray
+# Build with:  jam -q
+# Or use the Haiku build system:  make
+
+SubDir TOP ;
+
+SEARCH_SOURCE = src ;
+
+Application SyncthingTray
+    : main.cpp
+      SyncthingApp.cpp
+      SyncthingReplicant.cpp
+    : be                    # BeAPI / Haiku API
+      tracker               # BDeskbar
+      network               # future: native net instead of curl
+      translation           # BTranslationUtils
+    ;
+
+# Embed resources (icons, app signature)
+AddResources SyncthingTray : resources/syncthing.rsrc ;

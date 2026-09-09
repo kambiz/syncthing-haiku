@@ -1,0 +1,23 @@
+# Haiku launch_daemon service file for the Syncthing daemon.
+#
+# Install to: /boot/system/data/launch/syncthing
+# (or ~/config/data/launch/syncthing for per-user install)
+#
+# The launch_daemon starts this automatically at login and restarts
+# it if it crashes. The tray app (SyncthingTray) is then a pure UI
+# wrapper — it doesn't need to manage the daemon process itself.
+#
+# To switch to this model, update SyncthingApp::ReadyToRun() to skip
+# _StartDaemon() and instead check if the daemon is already listening
+# on port 8384.
+
+service syncthing {
+    launch /boot/system/bin/syncthing --no-browser
+        --home /boot/home/config/settings/syncthing
+
+    # Restart automatically if the daemon exits unexpectedly
+    on demand
+
+    # Only run when a user session is active
+    requires login
+}

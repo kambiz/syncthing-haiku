@@ -1,0 +1,64 @@
+/*
+ * syncthing.rdef — Resource definitions for Syncthing Haiku tray app.
+ *
+ * Compile with:  rc -o syncthing.rsrc syncthing.rdef
+ * Then link:     xres -o SyncthingTray syncthing.rsrc
+ *
+ * Vector icon data (HVIF format) can be created with Icon-O-Matic
+ * (included with Haiku) and exported as "HVIF source code".
+ * Replace the placeholder bytes below with your real icon data.
+ */
+
+// Application signature
+resource app_signature "application/x-vnd.Syncthing-Haiku";
+
+// Application flags — background app, single-launch
+resource app_flags B_BACKGROUND_APP | B_SINGLE_LAUNCH;
+
+// App version info
+resource app_version {
+    major  = 1,
+    middle = 27,
+    minor  = 0,
+    variety = B_APPV_FINAL,
+    internal = 0,
+    short_info = "Syncthing Haiku",
+    long_info  = "Syncthing Deskbar tray for Haiku"
+};
+
+// ── Icons ────────────────────────────────────────────────────────────────────
+// Icon IDs must match the constants in SyncthingReplicant.h
+// Replace with HVIF data exported from Icon-O-Matic.
+
+// ID 1 — Idle (green arrows)
+resource(1, "icon_idle") #'VICN'
+    array {
+        // TODO: replace with HVIF bytes from Icon-O-Matic
+        // Placeholder: a small green circle
+        $"6e63696f" $"f4010000"
+    };
+
+// ID 2 — Syncing (animated arrows — Haiku HVIF supports animation)
+resource(2, "icon_syncing") #'VICN'
+    array {
+        $"6e63696f" $"f4010000"
+    };
+
+// ID 3 — Paused (orange arrows)
+resource(3, "icon_paused") #'VICN'
+    array {
+        $"6e63696f" $"f4010000"
+    };
+
+// ID 4 — Error / stopped (red X)
+resource(4, "icon_error") #'VICN'
+    array {
+        $"6e63696f" $"f4010000"
+    };
+
+// Standard large app icon (shown in the Deskbar "leaf" and Tracker)
+// Export a 32×32 HVIF from Icon-O-Matic and paste here.
+resource vector_icon
+    array {
+        $"6e63696f" $"f4010000"
+    };
