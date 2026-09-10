@@ -4,61 +4,64 @@
  * Compile with:  rc -o syncthing.rsrc syncthing.rdef
  * Then link:     xres -o SyncthingTray syncthing.rsrc
  *
- * Vector icon data (HVIF format) can be created with Icon-O-Matic
- * (included with Haiku) and exported as "HVIF source code".
- * Replace the placeholder bytes below with your real icon data.
+ * Icons are in HVIF (Haiku Vector Icon Format), generated from geometric
+ * primitives using the HVIF binary format (magic: 'ncif').
+ * To refine them visually, open Icon-O-Matic on Haiku:
+ *   File → Import HVIF… → select the compiled .rsrc → edit → export HVIF source
  */
 
-// Application signature
 resource app_signature "application/x-vnd.Syncthing-Haiku";
 
-// Application flags — background app, single-launch
 resource app_flags B_BACKGROUND_APP | B_SINGLE_LAUNCH;
 
-// App version info
 resource app_version {
-    major  = 1,
-    middle = 27,
-    minor  = 0,
-    variety = B_APPV_FINAL,
+    major    = 1,
+    middle   = 27,
+    minor    = 0,
+    variety  = B_APPV_FINAL,
     internal = 0,
     short_info = "Syncthing Haiku",
     long_info  = "Syncthing Deskbar tray for Haiku"
 };
 
-// ── Icons ────────────────────────────────────────────────────────────────────
-// Icon IDs must match the constants in SyncthingReplicant.h
-// Replace with HVIF data exported from Icon-O-Matic.
+// ── Tray icons (16×16, HVIF) ─────────────────────────────────────────────────
+// IDs must match kIconIdle/Syncing/Paused/Error in SyncthingReplicant.h
 
-// ID 1 — Idle (green arrows)
+// ID 1 — Idle: solid green circle (#2ecc71)
 resource(1, "icon_idle") #'VICN'
     array {
-        // TODO: replace with HVIF bytes from Icon-O-Matic
-        // Placeholder: a small green circle
-        $"6e63696f" $"f4010000"
+        $"6E63696601000400E80DE8F3E8180018F3180D0018F3180D18E800E80DE8F301"
+        $"0A0100000001012ECC71FF"
     };
 
-// ID 2 — Syncing (animated arrows — Haiku HVIF supports animation)
+// ID 2 — Syncing: blue double-arc suggesting rotation (#3498db)
 resource(2, "icon_syncing") #'VICN'
     array {
-        $"6e63696f" $"f4010000"
+        $"6E636966020003EC00ECF5ECF500ECF5EC0BEC140014F514F500031400140B14"
+        $"0B00140B14F514EC00140BEC0B020A010000000A0101000001013498DBFF"
     };
 
-// ID 3 — Paused (orange arrows)
+// ID 3 — Paused: two orange vertical bars (#e67e22)
 resource(3, "icon_paused") #'VICN'
     array {
-        $"6e63696f" $"f4010000"
+        $"6E636966020004F6F0F6F0F6F0FDF0FDF0FDF0FD10FD10FD10F610F610F61000"
+        $"0403F003F003F00AF00AF00AF00A100A100A10031003100310020A010000000A"
+        $"010100000101E67E22FF"
     };
 
-// ID 4 — Error / stopped (red X)
+// ID 4 — Error/stopped: red circle (#c0392b) with white X
 resource(4, "icon_error") #'VICN'
     array {
-        $"6e63696f" $"f4010000"
+        $"6E63696603000400E80DE8F3E8180018F3180D0018F3180D18E800E80DE8F300"
+        $"04EAEEEAEEEAEE121612161216161216121612EEEAEEEAEEEA000412EA12EA12"
+        $"EAEA12EA12EA12EE16EE16EE1616EE16EE16EE030A010000000A010101000A01"
+        $"0201000201C0392BFF01FFFFFFFF"
     };
 
-// Standard large app icon (shown in the Deskbar "leaf" and Tracker)
-// Export a 32×32 HVIF from Icon-O-Matic and paste here.
+// Standard app vector icon for Tracker / Deskbar leaf (same as idle, larger)
+// This is the green circle at full quality — refine with Icon-O-Matic if desired
 resource vector_icon
     array {
-        $"6e63696f" $"f4010000"
+        $"6E63696601000400E80DE8F3E8180018F3180D0018F3180D18E800E80DE8F301"
+        $"0A0100000001012ECC71FF"
     };
