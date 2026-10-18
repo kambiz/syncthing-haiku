@@ -1,6 +1,6 @@
 # Submitting to HaikuPorts
 
-The recipe and patchset are in `haikuports/net-p2p/syncthing/`.
+The recipe is in `haikuports/net-p2p/syncthing/`.
 
 ## Steps (takes ~5 minutes)
 
@@ -27,7 +27,7 @@ cp ~/syncthing-haiku/haikuports/net-p2p/syncthing/* net-p2p/syncthing/
 ### 5. Commit and push
 ```sh
 git add net-p2p/syncthing/
-git commit -m "net-p2p/syncthing: add 1.27.12 with native Haiku tray app"
+git commit -m "net-p2p/syncthing: add 1.30.0 with native Haiku tray app"
 git push -u origin syncthing-haiku-port
 ```
 
@@ -35,26 +35,32 @@ git push -u origin syncthing-haiku-port
 Go to https://github.com/haikuports/haikuports and open a pull request
 from `kambiz:syncthing-haiku-port` → `haikuports:master`.
 
-**PR title:** `net-p2p/syncthing: initial recipe (v1.27.12) with Haiku Deskbar tray`
+**PR title:** `net-p2p/syncthing: initial recipe (v1.30.0) with Haiku Deskbar tray`
 
 **PR body:**
 ```
-Adds Syncthing 1.27.12 for Haiku, consisting of:
+Adds Syncthing 1.30.0 for Haiku, consisting of:
 
-- The upstream Go daemon compiled with `GOOS=haiku CGO_ENABLED=0`
+- The upstream Go daemon (last 1.x release, pure Go via goleveldb) built
+  with the native Haiku Go toolchain (dev-lang/golang, korli's fork)
 - A native C++ Deskbar replicant (SyncthingTray) from
-  https://github.com/kambiz/syncthing-haiku
-- A launch_daemon service file for auto-start at login
-- Platform stubs: DefaultConfigDir(), polling filesystem watcher,
-  no-op socket activation
+  https://github.com/kambiz/syncthing-haiku that manages the daemon
+  lifecycle and provides a right-click tray menu
+- A launch_daemon service file for automatic start at login
 
 The web UI (http://127.0.0.1:8384/) runs in WebPositive unchanged.
 
-Known limitations:
-- Filesystem watching uses polling; a cgo node_monitor bridge is planned
-- Icons are placeholder HVIF; will be updated before final merge
+### Status
+Not yet built or run on Haiku. Please treat this as a draft until
+\`haikuporter\` has been run against it.
 
-Tested on: Haiku R1/beta5 x86_64 nightly (hrev58xxx)
+### Known limitations
+- Syncthing 2.x is not packaged: it requires SQLite, and neither
+  modernc.org/sqlite nor mattn/go-sqlite3 (needs cgo) is known to work here
+- Filesystem watching on Haiku is unverified and may fall back to periodic scans
+- Icons are geometric primitives; can be refined with Icon-O-Matic
+
+Source: https://github.com/kambiz/syncthing-haiku
 ```
 
 ## HaikuPorts review checklist

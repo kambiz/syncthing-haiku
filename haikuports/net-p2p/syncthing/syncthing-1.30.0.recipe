@@ -9,15 +9,14 @@ This package includes the syncthing daemon and a native Haiku Deskbar \
 tray application that manages the daemon and provides quick access to \
 the web UI."
 HOMEPAGE="https://syncthing.net/"
-COPYRIGHT="2014-2024 The Syncthing Authors"
+COPYRIGHT="2014-2025 The Syncthing Authors"
 LICENSE="MPL v2"
 REVISION="1"
 
 # Syncthing Go source
 SOURCE_URI="https://github.com/syncthing/syncthing/releases/download/v$portVersion/syncthing-source-v$portVersion.tar.gz"
-CHECKSUM_SHA256="5531f0e1bb81b824a2ab62f070e745c142e1328a15229de47b0cb596b5bae417"
-SOURCE_DIR="syncthing-$portVersion"
-PATCHES="syncthing-$portVersion.patchset"
+CHECKSUM_SHA256="ef1be71c66753c04212ab1c9c548e678d468bad98dc5461e83540a4ef5c2fcba"
+SOURCE_DIR="syncthing"
 
 # Haiku-specific tray app (pinned commit includes HVIF icons)
 srcGitRev2="4aa75e53140c4c45920a046fe4c8f359e211294a"
@@ -45,7 +44,7 @@ BUILD_REQUIRES="
 
 BUILD_PREREQUIRES="
 	cmd:gcc$secondaryArchSuffix
-	cmd:go >= 1.21
+	cmd:go >= 1.23
 	cmd:make
 	cmd:mimeset
 	cmd:rc
@@ -57,11 +56,11 @@ BUILD()
 	# ── 1. Build the Go daemon ──────────────────────────────────────────
 	cd "$sourceDir"
 	export GOPATH="$sourceDir/.gopath"
-	export GOOS=haiku
-	export GOARCH=${effectiveTargetArchitecture/x86_64/amd64}
+	export GOFLAGS=-mod=vendor
 	export CGO_ENABLED=0
 
-	go build -v \
+	# Last 1.x release: v2 needs SQLite, which has no Haiku-capable Go driver.
+	go build -v -tags noupgrade \
 		-ldflags "-X github.com/syncthing/syncthing/lib/build.Version=v$portVersion" \
 		-o syncthing \
 		./cmd/syncthing
@@ -93,7 +92,7 @@ TEST()
 {
 	cd "$sourceDir"
 	# Skip tests that access /proc (absent on Haiku) or need network
-	GOOS=haiku go test \
+	GOFLAGS=-mod=vendor go test \
 		./lib/config/... \
 		./lib/protocol/... \
 		./lib/model/... \

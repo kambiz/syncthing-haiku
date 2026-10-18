@@ -4,7 +4,7 @@ A native Haiku port of [Syncthing](https://syncthing.net/), consisting of:
 
 1. **SyncthingTray** — a C++ Deskbar replicant (system tray app) written
    against the Haiku/BeAPI
-2. **syncthing daemon** — the upstream Go binary compiled for `GOOS=haiku`
+2. **syncthing daemon** — the upstream Go binary, built natively on Haiku
 3. **HaikuPorts recipe** — for distribution via HaikuDepot
 
 The web UI (port 8384) runs in WebPositive or any Haiku browser, unchanged.
@@ -56,9 +56,10 @@ rc -o resources/syncthing.rsrc resources/syncthing.rdef
 # 2. Build the C++ tray app
 make
 
-# 3. Build the Go daemon
-GOOS=haiku GOARCH=x86_64 CGO_ENABLED=0 \
-    go build -v -o syncthing ./cmd/syncthing
+# 3. Build the Go daemon (on Haiku, with the `golang` package installed)
+#    Use Syncthing 1.30.0 (source tarball, vendored); 2.x needs SQLite.
+CGO_ENABLED=0 GOFLAGS=-mod=vendor \
+    go build -v -tags noupgrade -o syncthing ./cmd/syncthing
 ```
 
 ### Run
@@ -88,13 +89,16 @@ Four icons are needed (IDs 1–4): idle, syncing, paused, error.
 
 ## Porting Notes
 
-### Go / GOOS=haiku
+### Go on Haiku
 
-- Go 1.20+ has experimental Haiku support
-- `CGO_ENABLED=0` works for the daemon (no inotify needed initially)
-- Filesystem watching falls back to polling; see `patches/` for the
-  proper fix using Haiku's `node_monitor`
-- `/proc` does not exist on Haiku — a few Go stdlib paths need guarding
+- Upstream Go has no `GOOS=haiku`. Haiku uses a patched fork
+  (https://github.com/korli/go, packaged in HaikuPorts as `golang`), so the
+  daemon must be built on Haiku with that toolchain, not cross-compiled.
+- Syncthing 2.x stores its index in SQLite; `modernc.org/sqlite` has no
+  Haiku target, so this port pins the last 1.x release (1.30.0, goleveldb).
+- Not yet built or run on Haiku. Filesystem-watcher behaviour and any other
+  platform gaps are unverified.
+- `/proc` does not exist on Haiku
 
 ### C++ / BeAPI
 
@@ -119,7 +123,7 @@ Once working, submit a PR to
 with the recipe at:
 
 ```
-net-p2p/syncthing/syncthing-1.27.0.recipe
+net-p2p/syncthing/syncthing-1.30.0.recipe
 ```
 
 Follow the [porting guide](https://github.com/haikuports/haikuports/wiki).
