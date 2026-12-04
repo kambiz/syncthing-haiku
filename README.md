@@ -62,6 +62,15 @@ CGO_ENABLED=0 GOFLAGS=-mod=vendor \
     go build -v -tags noupgrade -o syncthing ./cmd/syncthing
 ```
 
+### Test on Haiku
+
+```sh
+bash tools/haiku-test.sh 2>&1 | tee ~/haiku-test.log
+```
+
+Builds the tray app and daemon, smoke-tests both, and prints a PASS/FAIL
+summary.
+
 ### Run
 
 ```sh
