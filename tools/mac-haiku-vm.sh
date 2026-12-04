@@ -22,9 +22,10 @@ INSTALLED_MARK="$DIR/.installed"
 mkdir -p "$DIR"
 
 if ! command -v qemu-system-x86_64 >/dev/null 2>&1; then
-	command -v brew >/dev/null 2>&1 || { echo "Install Homebrew (brew.sh) first, then rerun."; exit 1; }
-	echo "Installing QEMU via Homebrew..."
-	brew install qemu
+	echo "qemu-system-x86_64 not found. This script needs the standalone QEMU command."
+	echo "If you would rather not install it, use the UTM app (utm.app) instead:"
+	echo "see the UTM steps in this repo's README."
+	exit 1
 fi
 
 if [ ! -f "$ISO" ]; then

@@ -62,6 +62,13 @@ CGO_ENABLED=0 GOFLAGS=-mod=vendor \
     go build -v -tags noupgrade -o syncthing ./cmd/syncthing
 ```
 
+### Haiku VM on a Mac (no Homebrew)
+
+Install UTM (utm.app), then create a VM: Emulate > Other, boot the Haiku
+x86_64 anyboot ISO, Architecture x86_64, System Standard PC (Q35), 4 GB RAM,
+2-4 cores, 20 GB disk. Install Haiku to the blank disk, then remove the ISO.
+`tools/mac-haiku-vm.sh` is an alternative for people who already have QEMU.
+
 ### Test on Haiku
 
 ```sh
